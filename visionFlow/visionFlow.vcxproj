@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DAF989E9-5905-4D03-97F8-D26F9D56753E}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.7.0_msvc2019_64</QtInstall>
+    <QtModules>core;gui;network;widgets;multimedia;multimediawidgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>6.7.0_msvc2019_64</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <OutDir>$(SolutionDir)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\Downloads\ComputerVisionBlueprint-main\3rdparty\nodeeditor\src;D:\Downloads\ComputerVisionBlueprint-main\3rdparty\nodeeditor\include\QtNodes\internal;D:\Downloads\ComputerVisionBlueprint-main\3rdparty\nodeeditor\include;%(AdditionalIncludeDirectories);$(ProjectDir);$(Qt_INCLUDEPATH_)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Link>
+      <AdditionalDependencies>D:\opencv_build\v4.9.0\install\x64\vc16\lib\opencv_world490d.lib;$(SolutionDir)\lib\Debug\QtNodes.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6Cored.lib;D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6Concurrentd.lib;D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6Multimediad.lib;D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6Widgetsd.lib;D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6OpenGLd.lib;D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6Guid.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6Networkd.lib;D:\Qt\Qt6\6.7.0\msvc2019_64\lib\Qt6Cored.lib;</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:\Qt\Qt6\6.7.0\msvc2019_64\lib\;d:\Program Files (x86)\Visual Leak Detector\lib\Win64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\Qt\Qt6\6.7.0\msvc2019_64\include;D:\opencv_build\v4.9.0\install\include;D:\Downloads\ComputerVisionBlueprint-main\3rdparty\nodeeditor\src;D:\Downloads\ComputerVisionBlueprint-main\3rdparty\nodeeditor\include\QtNodes\internal;D:\Downloads\ComputerVisionBlueprint-main\3rdparty\nodeeditor\include;%(AdditionalIncludeDirectories);$(ProjectDir);$(Qt_INCLUDEPATH_)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NODE_EDITOR_SHARED;QT_CORE_LIB;_UNICODE;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtUic Include="Nodes\Images\ConvertImageToForm.ui" />
+    <QtUic Include="Nodes\Images\DrawLinesForm.ui" />
+    <QtUic Include="Nodes\Images\DrawRectsForm.ui" />
+    <QtUic Include="Nodes\Images\ImageInfoForm.ui" />
+    <QtUic Include="Nodes\Images\ScaleImageForm.ui" />
+    <QtUic Include="Nodes\OpenCV\BlurForm.ui" />
+    <QtUic Include="Nodes\OpenCV\CannyForm.ui" />
+    <QtUic Include="Nodes\OpenCV\CascadeClassifierForm.ui" />
+    <QtUic Include="Nodes\OpenCV\DetectMultiScaleForm.ui" />
+    <QtUic Include="Nodes\OpenCV\GaussianBlurForm.ui" />
+    <QtUic Include="Nodes\OpenCV\HoughLinesPForm.ui" />
+    <QtUic Include="Nodes\Variables\FileFromUrlForm.ui" />
+    <QtUic Include="Nodes\Variables\FileVarForm.ui" />
+    <QtUic Include="Nodes\Variables\RectForm.ui" />
+    <QtUic Include="Nodes\Variables\SizeVarForm.ui" />
+    <QtUic Include="Nodes\Video\CameraForm.ui" />
+    <QtUic Include="QVisionFlow.ui" />
+    <ClCompile Include="CustomWidget\CheckBoxReadOnly.cpp" />
+    <ClCompile Include="CustomWidget\DragableTreeOfNodes.cpp" />
+    <ClCompile Include="CustomWidget\DropGraphicsView.cpp" />
+    <ClCompile Include="Nodes\Basic\MathOperationDataModel.cpp" />
+    <ClCompile Include="Nodes\Basic\NumberDisplayDataModel.cpp" />
+    <ClCompile Include="Nodes\Basic\NumberSourceDataModel.cpp" />
+    <ClCompile Include="Nodes\Constants\PiModel.cpp" />
+    <ClCompile Include="Nodes\Conversor\MatQt.cpp" />
+    <ClCompile Include="Nodes\DataOperations\ScaleRects.cpp" />
+    <ClCompile Include="Nodes\Images\ConvertImageToModel.cpp" />
+    <ClCompile Include="Nodes\Images\CutImageModel.cpp" />
+    <ClCompile Include="Nodes\Images\DrawLinesModel.cpp" />
+    <ClCompile Include="Nodes\Images\DrawRectsModel.cpp" />
+    <ClCompile Include="Nodes\Images\ImageInfoModel.cpp" />
+    <ClCompile Include="Nodes\Images\ImageLoaderModel.cpp" />
+    <ClCompile Include="Nodes\Images\ImageShowModel.cpp" />
+    <ClCompile Include="Nodes\Images\ScaleImageModel.cpp" />
+    <ClCompile Include="Nodes\NodesInclude.cpp" />
+    <ClCompile Include="Nodes\OpenCV\BlurModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\CannyModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\CascadeClassifierModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\ColorCVModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\DetectMultiScaleModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\EqualizeHistModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\GaussianBlurModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\HoughLinesPModel.cpp" />
+    <ClCompile Include="Nodes\OpenCV\PyrDown.cpp" />
+    <ClCompile Include="Nodes\OpenCV\PyrUp.cpp" />
+    <ClCompile Include="Nodes\Variables\FileFromUrlModel.cpp" />
+    <ClCompile Include="Nodes\Variables\FileVarModel.cpp" />
+    <ClCompile Include="Nodes\Variables\RectModel.cpp" />
+    <ClCompile Include="Nodes\Variables\RectVarModel.cpp" />
+    <ClCompile Include="Nodes\Variables\SizeVarModel.cpp" />
+    <ClCompile Include="Nodes\Video\CameraModel.cpp" />
+    <ClCompile Include="Nodes\Video\CaptureModel.cpp" />
+    <ClCompile Include="QVisionFlow.cpp" />
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="CustomWidget\CheckBoxReadOnly.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="CustomWidget\DragableTreeOfNodes.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="CustomWidget\DropGraphicsView.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Nodes\Basic\AdditionModel.h" />
+    <ClInclude Include="Nodes\Basic\DivisionModel.h" />
+    <ClInclude Include="Nodes\Basic\MultiplicationModel.hpp" />
+    <ClInclude Include="Nodes\Basic\SubtractionModel.h" />
+    <ClInclude Include="Nodes\Conversor\MatQt.h" />
+    <ClInclude Include="Nodes\NodesInclude.h" />
+    <QtMoc Include="QVisionFlow.h" />
+    <QtMoc Include="Nodes\Video\CaptureModel.h" />
+    <QtMoc Include="Nodes\Video\CameraModel.h" />
+    <QtMoc Include="Nodes\Variables\SizeVarModel.h" />
+    <QtMoc Include="Nodes\Variables\RectVarModel.h" />
+    <QtMoc Include="Nodes\Variables\RectModel.h" />
+    <QtMoc Include="Nodes\Variables\FileVarModel.h" />
+    <QtMoc Include="Nodes\Variables\FileFromUrlModel.h" />
+    <QtMoc Include="Nodes\OpenCV\PyrUp.h" />
+    <QtMoc Include="Nodes\OpenCV\PyrDown.h" />
+    <QtMoc Include="Nodes\OpenCV\HoughLinesPModel.h" />
+    <QtMoc Include="Nodes\OpenCV\GaussianBlurModel.h" />
+    <QtMoc Include="Nodes\OpenCV\EqualizeHistModel.h" />
+    <QtMoc Include="Nodes\OpenCV\DetectMultiScaleModel.h" />
+    <QtMoc Include="Nodes\OpenCV\ColorCVModel.h" />
+    <QtMoc Include="Nodes\OpenCV\CascadeClassifierModel.h" />
+    <QtMoc Include="Nodes\OpenCV\CannyModel.h" />
+    <QtMoc Include="Nodes\OpenCV\BlurModel.h" />
+    <QtMoc Include="Nodes\Images\ScaleImageModel.h" />
+    <QtMoc Include="Nodes\Images\ImageShowModel.hpp" />
+    <QtMoc Include="Nodes\Images\ImageLoaderModel.hpp" />
+    <QtMoc Include="Nodes\Images\ImageInfoModel.h" />
+    <QtMoc Include="Nodes\Images\DrawRectsModel.h" />
+    <QtMoc Include="Nodes\Images\DrawLinesModel.h" />
+    <QtMoc Include="Nodes\Images\CutImageModel.h" />
+    <QtMoc Include="Nodes\Images\ConvertImageToModel.h" />
+    <QtMoc Include="Nodes\DataOperations\ScaleRects.h" />
+    <ClInclude Include="Nodes\Data\CascadeClassifierData.h" />
+    <ClInclude Include="Nodes\Data\DataInclude.h" />
+    <ClInclude Include="Nodes\Data\FileData.h" />
+    <ClInclude Include="Nodes\Data\ImageData.h" />
+    <ClInclude Include="Nodes\Data\ImageFormatData.h" />
+    <ClInclude Include="Nodes\Data\LinesSegmentData.h" />
+    <ClInclude Include="Nodes\Data\PointData.h" />
+    <ClInclude Include="Nodes\Data\RectData.h" />
+    <ClInclude Include="Nodes\Data\RectsData.h" />
+    <ClInclude Include="Nodes\Data\VariantData.h" />
+    <QtMoc Include="Nodes\Constants\PiModel.h" />
+    <QtMoc Include="Nodes\Basic\NumberSourceDataModel.hpp" />
+    <QtMoc Include="Nodes\Basic\NumberDisplayDataModel.hpp" />
+    <QtMoc Include="Nodes\Basic\MathOperationDataModel.hpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
